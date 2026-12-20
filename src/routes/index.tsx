@@ -535,9 +535,9 @@ function Index() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -14, scale: 0.98 }}
               transition={{ type: "spring", stiffness: 280, damping: 24 }}
-              className="grid items-center gap-6 rounded-[1.8rem] border-[3px] border-stone-950 bg-[#1B1816] p-4 shadow-[6px_6px_0_0_#000] sm:gap-8 sm:rounded-[2.4rem] sm:p-8 sm:shadow-[10px_10px_0_0_#000] lg:grid-cols-12 lg:p-10"
+              className="grid w-full min-w-0 max-w-full items-center gap-6 overflow-hidden rounded-[1.8rem] border-[3px] border-stone-950 bg-[#1B1816] p-4 shadow-[6px_6px_0_0_#000] sm:gap-8 sm:rounded-[2.4rem] sm:p-8 sm:shadow-[10px_10px_0_0_#000] lg:grid-cols-12 lg:p-10"
             >
-              <div className="lg:col-span-6">
+              <div className="min-w-0 lg:col-span-6">
                 <span
                   style={{ backgroundColor: fighter.color }}
                   className={`inline-block -rotate-2 rounded-full border-2 border-stone-950 px-3 py-1 text-[11px] font-black uppercase tracking-widest shadow-[3px_3px_0_0_#000] ${
@@ -546,30 +546,30 @@ function Index() {
                 >
                   {fighter.tag}
                 </span>
-                <h3 className="mt-5 font-display text-4xl font-black uppercase leading-[0.95] text-white sm:text-5xl">
+                <h3 className="mt-5 break-words font-display text-[clamp(2rem,8vw,3.2rem)] font-black uppercase leading-[0.95] text-white sm:text-5xl">
                   {fighter.title}
                 </h3>
                 <p className="mt-4 max-w-lg text-sm leading-relaxed text-stone-300 sm:text-base">
                   {fighter.copy}
                 </p>
 
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-black uppercase tracking-wider text-white">
-                    <FighterIcon className="size-3.5" style={{ color: fighter.color }} />
+                <div className="mt-6 flex flex-wrap gap-2.5">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-black uppercase tracking-wider text-white sm:px-3.5 sm:text-xs">
+                    <FighterIcon className="size-3.5 shrink-0" style={{ color: fighter.color }} />
                     {fighter.stat1}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-black uppercase tracking-wider text-white">
-                    <CheckCircle2 className="size-3.5 text-emerald-400" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-black uppercase tracking-wider text-white sm:px-3.5 sm:text-xs">
+                    <CheckCircle2 className="size-3.5 shrink-0 text-emerald-400" />
                     {fighter.stat2}
                   </span>
                 </div>
 
-                <div className="mt-8 flex flex-wrap gap-3">
+                <div className="mt-7 flex w-full flex-col gap-3 sm:mt-8 sm:w-auto sm:flex-row sm:flex-wrap">
                   <Button
                     asChild
                     size="xl"
                     style={{ backgroundColor: fighter.color }}
-                    className={`rounded-full border-[3px] border-stone-950 font-black uppercase tracking-wider shadow-[5px_5px_0_0_#000] transition-all hover:-translate-y-1 hover:brightness-110 ${
+                    className={`w-full rounded-full border-[3px] border-stone-950 font-black uppercase tracking-wider shadow-[5px_5px_0_0_#000] transition-all hover:-translate-y-1 hover:brightness-110 sm:w-auto ${
                       fighter.darkText ? "text-stone-950" : "text-white"
                     }`}
                   >
@@ -583,7 +583,7 @@ function Index() {
                       asChild
                       variant="outline"
                       size="xl"
-                      className="rounded-full border-[3px] border-white/25 bg-white/5 font-bold text-white hover:bg-white/15 hover:text-white"
+                      className="w-full rounded-full border-[3px] border-white/25 bg-white/5 font-bold text-white hover:bg-white/15 hover:text-white sm:w-auto"
                     >
                       <Link to="/product/$slug" params={{ slug: fighterProduct.slug }}>
                         Inspect Pick <ArrowUpRight className="ml-1 size-4" />
@@ -593,23 +593,25 @@ function Index() {
                 </div>
               </div>
 
-              <div className="relative lg:col-span-6">
+              <div className="relative min-w-0 lg:col-span-6">
                 <motion.div
                   whileHover={prefersReducedMotion ? undefined : { rotate: 1.5, scale: 1.02 }}
                   transition={{ type: "spring", stiffness: 300, damping: 18 }}
                   style={{ backgroundColor: fighter.color }}
-                  className="relative overflow-hidden rounded-[2rem] border-[3px] border-stone-950 p-3 shadow-[10px_10px_0_0_#000]"
+                  className="relative overflow-hidden rounded-[1.8rem] border-[3px] border-stone-950 p-2.5 shadow-[6px_6px_0_0_#000] sm:rounded-[2rem] sm:p-3 sm:shadow-[10px_10px_0_0_#000]"
                 >
                   {fighterProduct && (
-                    <img
-                      src={fighterProduct.image}
-                      alt={fighterProduct.name}
-                      className="aspect-[4/3] w-full rounded-[1.4rem] border-[3px] border-stone-950 object-cover"
-                    />
+                    <div className="overflow-hidden rounded-[1.2rem] border-[3px] border-stone-950 bg-white sm:rounded-[1.4rem]">
+                      <img
+                        src={fighterProduct.image}
+                        alt={fighterProduct.name}
+                        className="aspect-[4/3] w-full object-contain p-2 sm:p-3"
+                      />
+                    </div>
                   )}
-                  <div className="mt-3 flex items-center justify-between gap-3 px-2 pb-1 text-stone-950">
-                    <div className="min-w-0">
-                      <p className="truncate font-display text-xl font-black uppercase leading-tight">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 pb-1 text-stone-950 sm:px-2">
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate font-display text-lg font-black uppercase leading-tight sm:text-xl">
                         {fighterProduct?.name}
                       </p>
                       <p className="text-xs font-bold opacity-80">
@@ -617,7 +619,7 @@ function Index() {
                       </p>
                     </div>
                     {fighterProduct && (
-                      <span className="shrink-0 rounded-full border-2 border-stone-950 bg-white px-3 py-1 font-display text-lg font-black shadow-[3px_3px_0_0_#111]">
+                      <span className="shrink-0 rounded-full border-2 border-stone-950 bg-white px-3 py-1 font-display text-base font-black shadow-[3px_3px_0_0_#111] sm:text-lg">
                         ₹{fighterProduct.price.toLocaleString("en-IN")}
                       </span>
                     )}
@@ -780,9 +782,9 @@ function Index() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ type: "spring", stiffness: 200, damping: 20 }}
-          className="grid overflow-hidden rounded-[2rem] border-[3px] border-stone-950 bg-white shadow-[6px_6px_0_0_#111] sm:rounded-[2.4rem] sm:shadow-[12px_12px_0_0_#111] md:grid-cols-2"
+          className="grid min-w-0 overflow-hidden rounded-[2rem] border-[3px] border-stone-950 bg-white shadow-[6px_6px_0_0_#111] sm:rounded-[2.4rem] sm:shadow-[12px_12px_0_0_#111] md:grid-cols-2"
         >
-          <div className="relative flex flex-col justify-between space-y-6 bg-[#13110F] p-8 text-white sm:p-12">
+          <div className="relative flex min-w-0 flex-col justify-between space-y-6 bg-[#13110F] p-6 text-white sm:p-12">
             {!prefersReducedMotion && (
               <motion.div
                 aria-hidden="true"

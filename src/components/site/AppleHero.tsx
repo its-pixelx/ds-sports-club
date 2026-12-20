@@ -404,7 +404,7 @@ export function AppleHero() {
         className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 items-center gap-10 px-4 pb-6 pt-8 sm:px-6 sm:pt-12 lg:grid-cols-12 lg:gap-8 lg:pb-4 lg:pt-10"
       >
         {/* Left Column — Kinetic Apple Keynote Typography */}
-        <div className="flex flex-col items-start lg:col-span-7">
+        <div className="flex min-w-0 flex-col items-start lg:col-span-7">
           {/* Live Pulsing Brand Pill */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: -16 }}
@@ -591,7 +591,7 @@ export function AppleHero() {
 
         {/* Right Column — Hyper-Animated 3D Titanium Product Monolith */}
         <div
-          className="relative flex w-full flex-col items-center lg:col-span-5"
+          className="relative flex w-full min-w-0 flex-col items-center lg:col-span-5"
           style={{ perspective: "1200px" }}
         >
           <motion.div
@@ -692,7 +692,7 @@ export function AppleHero() {
                           prefersReducedMotion ? undefined : { scale: [1, 1.045, 1] }
                         }
                         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-                        className="size-full object-cover object-center"
+                        className="size-full object-contain bg-white p-2 sm:object-cover sm:bg-transparent sm:p-0"
                       />
                     )}
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />

@@ -261,9 +261,9 @@ export function ExtendedLaunchSections() {
           </p>
         </div>
 
-        <div className="grid gap-6 rounded-[2rem] border-[3px] border-stone-950 bg-[#12100E] p-4 text-white shadow-[6px_6px_0_0_#111] sm:gap-8 sm:rounded-[2.4rem] sm:p-8 sm:shadow-[12px_12px_0_0_#111] lg:grid-cols-12 lg:p-10">
+        <div className="grid min-w-0 gap-6 overflow-hidden rounded-[2rem] border-[3px] border-stone-950 bg-[#12100E] p-4 text-white shadow-[6px_6px_0_0_#111] sm:gap-8 sm:rounded-[2.4rem] sm:p-8 sm:shadow-[12px_12px_0_0_#111] lg:grid-cols-12 lg:p-10">
           {/* Interactive Selector Stack */}
-          <div className="flex flex-col gap-3 lg:col-span-5">
+          <div className="flex min-w-0 flex-col gap-3 lg:col-span-5">
             {SCOOP_SPECS.map((s, idx) => {
               const active = idx === scoopIdx;
               return (
@@ -295,7 +295,7 @@ export function ExtendedLaunchSections() {
           </div>
 
           {/* Live Macro Stage */}
-          <div className="flex flex-col justify-between rounded-[2rem] border-[3px] border-stone-950 bg-[#1C1917] p-6 sm:p-8 lg:col-span-7">
+          <div className="flex min-w-0 flex-col justify-between rounded-[1.6rem] border-[3px] border-stone-950 bg-[#1C1917] p-5 sm:rounded-[2rem] sm:p-8 lg:col-span-7">
             <AnimatePresence mode="wait">
               <motion.div
                 key={scoop.id}
@@ -442,13 +442,13 @@ export function ExtendedLaunchSections() {
                   whileHover={reduced ? undefined : { y: -8, rotate: idx % 2 === 0 ? -1 : 1 }}
                   className="flex flex-col overflow-hidden rounded-[2rem] border-[3px] border-stone-950 bg-[#1B1816] shadow-[8px_8px_0_0_#000]"
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden border-b-[3px] border-stone-950 bg-black">
+                  <div className="relative aspect-[4/3] overflow-hidden border-b-[3px] border-stone-950 bg-white">
                     {prod && (
                       <img
                         src={prod.image}
                         alt={prod.name}
                         loading="lazy"
-                        className="size-full object-cover transition-transform duration-700 hover:scale-110"
+                        className="size-full object-contain p-2 transition-transform duration-700 hover:scale-105"
                       />
                     )}
                     <span

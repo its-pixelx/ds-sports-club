@@ -97,10 +97,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/logo-clean.png", type: "image/png" },
-      { rel: "shortcut icon", href: "/logo-clean.png" },
-      { rel: "apple-touch-icon", href: "/logo-clean.png" },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      {
+        rel: "icon",
+        type: "image/svg+xml",
+        href: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='%2312100E' stroke='%23FF5E1E' stroke-width='4'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='Arial Black,Impact,sans-serif' font-size='22' font-weight='900' fill='%23FFFFFF'%3ED%3Ctspan fill='%23C7F94B'%3E%26amp%3B%3C/tspan%3ES%3C/text%3E%3Crect x='17' y='45' width='30' height='4' rx='2' fill='%23FF5E1E'/%3E%3C/svg%3E",
+      },
+      { rel: "apple-touch-icon", href: "/favicon.svg" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" },
@@ -134,7 +136,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <StoreProvider>
         <SiteHeader />
-        <main className="min-h-[60vh]">
+        <main className="min-h-[60vh] overflow-x-clip">
           <Outlet />
         </main>
         <SiteFooter />
