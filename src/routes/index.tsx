@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AppleHero } from "@/components/site/AppleHero";
+import { ExtendedLaunchSections } from "@/components/site/ExtendedLaunchSections";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/site/ProductCard";
 import { ScrollRow } from "@/components/site/ScrollRow";
@@ -922,7 +923,12 @@ function Index() {
         </div>
       </section>
 
-      {/* CHAPTER 10 — Colossal Final Launch Poster */}
+      {/* CHAPTERS 10–15 — Deep Apple Launch Spec Sections */}
+      <div className="pb-20 sm:pb-28">
+        <ExtendedLaunchSections />
+      </div>
+
+      {/* FINAL CHAPTER — Colossal Final Launch Poster */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
