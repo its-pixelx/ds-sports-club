@@ -279,7 +279,7 @@ function RevealStat({
 
 function ComicRibbonStack({ reduced }: { reduced: boolean }) {
   return (
-    <div className="relative z-10 -my-2 overflow-hidden py-5">
+    <div className="relative z-10 -my-2 overflow-x-clip py-5">
       <div className="-rotate-1 border-y-[3px] border-stone-950 bg-[#C7F94B] py-3 text-stone-950 shadow-[0_6px_0_0_#111]">
         <motion.div
           animate={reduced ? undefined : { x: ["0%", "-50%"] }}
@@ -426,7 +426,7 @@ function Index() {
             <Sparkles className="size-3.5" />
             Pro Fitness · Zero Boring Stuff
           </span>
-          <h2 className="mt-6 font-display text-[clamp(2.8rem,8vw,6.2rem)] font-black uppercase leading-[0.88] tracking-tight text-stone-950">
+          <h2 className="mt-6 font-display text-[clamp(2.4rem,8vw,6.2rem)] font-black uppercase leading-[0.9] tracking-tight text-stone-950">
             Fake Supplements?{" "}
             <span className="inline-block -rotate-1 rounded-2xl border-[3px] border-stone-950 bg-[#FF5E1E] px-3 py-1 text-white shadow-[6px_6px_0_0_#111]">
               NOT HERE.
@@ -449,9 +449,9 @@ function Index() {
               transition={{ delay: i * 0.08, type: "spring", stiffness: 280, damping: 18 }}
               whileHover={prefersReducedMotion ? undefined : { scale: 1.05, rotate: 0, y: -6 }}
               style={{ backgroundColor: stat.bg }}
-              className="relative rounded-[2rem] border-[3px] border-stone-950 p-6 text-stone-950 shadow-[8px_8px_0_0_#111]"
+              className="relative rounded-[1.8rem] border-[3px] border-stone-950 p-5 text-stone-950 shadow-[5px_5px_0_0_#111] sm:rounded-[2rem] sm:p-6 sm:shadow-[8px_8px_0_0_#111]"
             >
-              <span className="absolute -right-2 -top-3 rotate-6 rounded-full border-2 border-stone-950 bg-white px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider shadow-[2px_2px_0_0_#111]">
+              <span className="absolute right-3 -top-3 rotate-6 rounded-full border-2 border-stone-950 bg-white px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider shadow-[2px_2px_0_0_#111] sm:-right-2">
                 {stat.badge}
               </span>
               <p className="font-display text-5xl font-black leading-none tracking-tight sm:text-6xl">
@@ -535,7 +535,7 @@ function Index() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -14, scale: 0.98 }}
               transition={{ type: "spring", stiffness: 280, damping: 24 }}
-              className="grid items-center gap-8 rounded-[2.4rem] border-[3px] border-stone-950 bg-[#1B1816] p-5 shadow-[10px_10px_0_0_#000] sm:p-8 lg:grid-cols-12 lg:p-10"
+              className="grid items-center gap-6 rounded-[1.8rem] border-[3px] border-stone-950 bg-[#1B1816] p-4 shadow-[6px_6px_0_0_#000] sm:gap-8 sm:rounded-[2.4rem] sm:p-8 sm:shadow-[10px_10px_0_0_#000] lg:grid-cols-12 lg:p-10"
             >
               <div className="lg:col-span-6">
                 <span
@@ -736,7 +736,7 @@ function Index() {
                   type="button"
                   aria-selected={active}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`relative shrink-0 cursor-pointer rounded-full px-4 py-2 text-xs font-black uppercase tracking-wider transition-colors ${
+                  className={`relative shrink-0 cursor-pointer rounded-full px-4 py-2.5 text-xs font-black uppercase tracking-wider transition-colors ${
                     active ? "text-white" : "text-stone-700 hover:text-stone-950"
                   }`}
                 >
@@ -780,7 +780,7 @@ function Index() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ type: "spring", stiffness: 200, damping: 20 }}
-          className="grid overflow-hidden rounded-[2.4rem] border-[3px] border-stone-950 bg-white shadow-[12px_12px_0_0_#111] md:grid-cols-2"
+          className="grid overflow-hidden rounded-[2rem] border-[3px] border-stone-950 bg-white shadow-[6px_6px_0_0_#111] sm:rounded-[2.4rem] sm:shadow-[12px_12px_0_0_#111] md:grid-cols-2"
         >
           <div className="relative flex flex-col justify-between space-y-6 bg-[#13110F] p-8 text-white sm:p-12">
             {!prefersReducedMotion && (
@@ -935,7 +935,7 @@ function Index() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ type: "spring", stiffness: 200, damping: 20 }}
-          className="relative overflow-hidden rounded-[2.6rem] border-[4px] border-stone-950 bg-[#FF5E1E] px-6 py-16 text-center text-white shadow-[12px_12px_0_0_#111] sm:px-12 sm:py-24"
+          className="relative overflow-hidden rounded-[2rem] border-[4px] border-stone-950 bg-[#FF5E1E] px-5 py-14 text-center text-white shadow-[6px_6px_0_0_#111] sm:rounded-[2.6rem] sm:px-12 sm:py-24 sm:shadow-[12px_12px_0_0_#111]"
         >
           {/* Floating playful comic badges */}
           <motion.span
@@ -957,7 +957,7 @@ function Index() {
             <span className="inline-block rotate-1 rounded-full border-2 border-stone-950 bg-stone-950 px-4 py-1 text-xs font-black uppercase tracking-[0.2em] text-[#C7F94B]">
               Final Boss Level
             </span>
-            <h2 className="mt-5 font-display text-[clamp(3rem,8vw,6.4rem)] font-black uppercase leading-[0.86] tracking-tight text-white [text-shadow:5px_5px_0_#111]">
+            <h2 className="mt-5 font-display text-[clamp(2.5rem,8vw,6.4rem)] font-black uppercase leading-[0.88] tracking-tight text-white [text-shadow:4px_4px_0_#111] sm:[text-shadow:5px_5px_0_#111]">
               Ready To Level Up?
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-base font-medium leading-relaxed text-white/95 sm:text-lg">

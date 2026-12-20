@@ -440,7 +440,7 @@ export function AppleHero() {
           </motion.div>
 
           {/* Monumental Kinetic Headline with Live Metallic Shimmer */}
-          <h1 className="font-display text-[clamp(3.1rem,9.8vw,7.8rem)] font-black uppercase leading-[0.87] tracking-[-0.025em] text-white">
+          <h1 className="font-display text-[clamp(2.6rem,9.8vw,7.8rem)] font-black uppercase leading-[0.88] tracking-[-0.025em] text-white">
             {HEADLINE_LINES.map((line, lineIdx) => (
               <span key={lineIdx} className="block">
                 {line.words.map((word, wordIdx) => {
@@ -850,7 +850,7 @@ export function AppleHero() {
                   aria-selected={isActive}
                   aria-controls={`hero-stage-panel-${item.id}`}
                   onClick={() => setActiveIndex(idx)}
-                  className={`relative flex min-h-[40px] shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors sm:px-4 ${
+                  className={`relative flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold transition-colors sm:min-h-[40px] sm:px-4 sm:py-1.5 ${
                     isActive
                       ? "text-white"
                       : "text-stone-400 hover:text-stone-100"
@@ -888,7 +888,7 @@ export function AppleHero() {
             onClick={() => setIsPaused((p) => !p)}
             aria-label={isPaused ? "Resume showcase auto-play" : "Pause showcase auto-play"}
             title={isPaused ? "Play" : "Pause"}
-            className="ml-0.5 grid size-9 shrink-0 cursor-pointer place-items-center rounded-full border border-white/10 bg-white/[0.06] text-stone-200 transition-colors hover:bg-white/15 hover:text-white"
+            className="ml-0.5 grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-white/10 bg-white/[0.06] text-stone-200 transition-colors hover:bg-white/15 hover:text-white sm:size-9"
           >
             {isPaused ? <Play className="size-3.5" /> : <Pause className="size-3.5" />}
           </button>

@@ -261,7 +261,7 @@ export function ExtendedLaunchSections() {
           </p>
         </div>
 
-        <div className="grid gap-8 rounded-[2.4rem] border-[3px] border-stone-950 bg-[#12100E] p-5 text-white shadow-[12px_12px_0_0_#111] sm:p-8 lg:grid-cols-12 lg:p-10">
+        <div className="grid gap-6 rounded-[2rem] border-[3px] border-stone-950 bg-[#12100E] p-4 text-white shadow-[6px_6px_0_0_#111] sm:gap-8 sm:rounded-[2.4rem] sm:p-8 sm:shadow-[12px_12px_0_0_#111] lg:grid-cols-12 lg:p-10">
           {/* Interactive Selector Stack */}
           <div className="flex flex-col gap-3 lg:col-span-5">
             {SCOOP_SPECS.map((s, idx) => {
@@ -370,7 +370,7 @@ export function ExtendedLaunchSections() {
           </h2>
         </div>
 
-        <div className="overflow-hidden rounded-[2rem] border-[3px] border-stone-950 bg-white shadow-[10px_10px_0_0_#111]">
+        <div className="overflow-hidden rounded-[1.8rem] border-[3px] border-stone-950 bg-white shadow-[6px_6px_0_0_#111] sm:rounded-[2rem] sm:shadow-[10px_10px_0_0_#111]">
           <div className="grid grid-cols-12 border-b-[3px] border-stone-950 bg-stone-950 px-4 py-4 text-xs font-black uppercase tracking-wider text-white sm:px-6 sm:text-sm">
             <div className="col-span-6 sm:col-span-7">Standard</div>
             <div className="col-span-3 text-center text-[#C7F94B] sm:col-span-2">D&amp;S</div>
@@ -526,7 +526,7 @@ export function ExtendedLaunchSections() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-[2.2rem] border-[3px] border-stone-950 bg-white shadow-[10px_10px_0_0_#111]">
+        <div className="overflow-hidden rounded-[1.8rem] border-[3px] border-stone-950 bg-white shadow-[6px_6px_0_0_#111] sm:rounded-[2.2rem] sm:shadow-[10px_10px_0_0_#111]">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b-[3px] border-stone-950 bg-[#141210] px-6 py-4 text-white">
             <div className="flex items-center gap-2.5">
               <BadgeCheck className="size-5 text-[#34D399]" />
@@ -551,12 +551,28 @@ export function ExtendedLaunchSections() {
               {labTab.rows.map((row) => (
                 <div
                   key={row.param}
-                  className="grid grid-cols-12 items-center gap-2 px-5 py-4 text-xs sm:px-6 sm:text-sm"
+                  className="flex flex-col gap-2 px-4 py-4 text-xs sm:grid sm:grid-cols-12 sm:items-center sm:gap-2 sm:px-6 sm:text-sm"
                 >
-                  <div className="col-span-5 font-bold text-stone-950">{row.param}</div>
-                  <div className="col-span-3 text-stone-500">{row.claimed}</div>
-                  <div className="col-span-2 font-black text-stone-950">{row.found}</div>
-                  <div className="col-span-2 flex justify-end">
+                  <div className="flex items-center justify-between gap-2 sm:col-span-5">
+                    <span className="font-bold text-stone-950">{row.param}</span>
+                    <span
+                      style={{ backgroundColor: labTab.color }}
+                      className="inline-flex shrink-0 items-center gap-1 rounded-full border-2 border-stone-950 px-2.5 py-0.5 text-[10px] font-black uppercase text-stone-950 shadow-[2px_2px_0_0_#111] sm:hidden"
+                    >
+                      <Check className="size-3 stroke-[3]" /> PASS
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 sm:contents">
+                    <div className="text-stone-500 sm:col-span-3">
+                      <span className="mr-1 font-semibold text-stone-400 sm:hidden">Limit:</span>
+                      {row.claimed}
+                    </div>
+                    <div className="font-black text-stone-950 sm:col-span-2">
+                      <span className="mr-1 font-semibold text-stone-400 sm:hidden">Found:</span>
+                      {row.found}
+                    </div>
+                  </div>
+                  <div className="hidden sm:col-span-2 sm:flex sm:justify-end">
                     <span
                       style={{ backgroundColor: labTab.color }}
                       className="inline-flex items-center gap-1 rounded-full border-2 border-stone-950 px-2.5 py-0.5 text-[10px] font-black uppercase text-stone-950 shadow-[2px_2px_0_0_#111]"
